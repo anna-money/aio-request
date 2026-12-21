@@ -426,7 +426,8 @@ def aiohttp_middleware_factory(
 
 
 def _get_route_path(request: aiohttp.web_request.Request) -> str:
-    return request.match_info.route.resource.canonical if request.match_info.route.resource else request.path
+    resource = request.match_info.route.resource
+    return resource.canonical if resource is not None else "<unmatched>"
 
 
 def _get_deadline(request: aiohttp.web_request.Request) -> Deadline | None:
