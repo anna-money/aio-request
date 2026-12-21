@@ -1,3 +1,6 @@
+import prometheus_client as prom
+from aiohttp.test_utils import TestClient
+
 import aio_request
 from tests.conftest import ClientFactory
 
@@ -88,3 +91,22 @@ async def test_view_handler_timeout_priority(client: ClientFactory) -> None:
     async with response_ctx as response:
         assert response.status == 200
         assert not deadline.expired
+
+
+async def test_requests_without_a_route_share_one_path_label(server: TestClient) -> None:
+    headers = {"X-Service-Name": "scanner"}
+    for path in ("/.env", "/wp-login.php", "/admin/config.json"):
+        await server.get(path, headers=headers)
+    await server.post("/view_with_timeout", headers=headers)
+    await server.get("/view_with_timeout", headers=headers)
+
+    [metric] = [metric for metric in prom.REGISTRY.collect() if metric.name == "aio_request_server_latency"]
+    assert {
+        (sample.labels["request_method"], sample.labels["request_path"], sample.labels["response_status"]): sample.value
+        for sample in metric.samples
+        if sample.name.endswith("_count") and sample.labels["request_client"] == "scanner"
+    } == {
+        ("GET", "<unmatched>", "404"): 3,
+        ("POST", "<unmatched>", "405"): 1,
+        ("GET", "/view_with_timeout", "200"): 1,
+    }
