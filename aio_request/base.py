@@ -258,7 +258,7 @@ def build_query_parameters(query_parameters: QueryParameters) -> dict[str, str |
                 else:
                     parameters[name] = [*existing_value, *values]
             else:
-                parameters[name] = values  # type: ignore
+                parameters[name] = values  # ty: ignore[invalid-assignment]
         else:
             if name in parameters:
                 existing_value = parameters[name]
@@ -267,7 +267,7 @@ def build_query_parameters(query_parameters: QueryParameters) -> dict[str, str |
                 else:
                     parameters[name] = [*existing_value, str(value)]
             else:
-                parameters[name] = str(value)  # type: ignore
+                parameters[name] = str(value)  # ty: ignore[invalid-assignment]
     return parameters
 
 

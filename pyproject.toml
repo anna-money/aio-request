@@ -35,7 +35,6 @@ dev = [
     "pytest-aiohttp==1.1.0",
     "pytest-httpbin==2.1.0",
     "ruff==0.14.10",
-    "pyright==1.1.407",
     "aiohttp==3.13.2",
     "tdigest==0.5.2.2",
     "httpx==0.28.1",
@@ -44,6 +43,7 @@ dev = [
     "opentelemetry-semantic-conventions",
     "opentelemetry-exporter-prometheus",
     "opentelemetry-instrumentation-aiohttp-client",
+    "ty==1.5.0",
 ]
 
 [build-system]
@@ -66,26 +66,21 @@ line-length = 120
 target-version = "py311"
 
 [tool.ruff.lint]
-select = ["SIM", "C4", "ANN", "N", "LOG", "G", "F", "E", "W", "Q", "I", "UP", "T20", "COM", "RSE", "RET", "ISC", "ASYNC", "SLOT", "RUF", "DTZ"]
+select = ["SIM", "C4", "ANN", "N", "LOG", "G", "F", "E", "W", "Q", "I", "UP", "T20", "COM", "RSE", "RET", "ISC", "ASYNC", "SLOT", "RUF", "DTZ", "SLF"]
 ignore = ["COM812", "ISC001", "ASYNC109", "RUF018", "RUF022", "ANN401", "ANN204", "E501"]
 
 
-[tool.pyright]
+[tool.ty.environment]
+python-version = "3.11"
+python-platform = "all"
+
+[tool.ty.src]
 include = ["aio_request", "tests"]
-pythonVersion = "3.11"
-pythonPlatform = "All"
-stubPath = ""
-typeCheckingMode = "strict"
-useLibraryCodeForTypes = true
-reportPrivateImportUsage = false
-reportMissingTypeStubs = false
-reportUnknownVariableType = false
-reportUnknownMemberType = false
-reportUnknownLambdaType = false
-reportUnknownArgumentType = false
-reportUnknownParameterType = false
-reportUntypedFunctionDecorator = false
-reportUnusedImport = false
-reportMissingTypeArgument = false
-reportImportCycles = false
-reportDeprecated = false
+
+[tool.ty.analysis]
+respect-type-ignore-comments = false
+
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+non-exhaustive-match = "error"
+possibly-unresolved-reference = "error"

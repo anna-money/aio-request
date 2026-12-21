@@ -5,7 +5,7 @@ import socket
 import struct
 import time
 import unittest.mock
-from collections.abc import AsyncIterator, Callable, Generator
+from collections.abc import AsyncGenerator, AsyncIterator, Callable, Generator
 from typing import Protocol
 
 import aiohttp
@@ -135,7 +135,7 @@ async def transport(request: SubRequest) -> AsyncIterator[aio_request.Transport]
 @pytest.fixture
 async def resetting_server_factory() -> AsyncIterator[Callable[[int], contextlib.AbstractAsyncContextManager[None]]]:
     @contextlib.asynccontextmanager
-    async def run_server(port: int) -> AsyncIterator[None]:
+    async def run_server(port: int) -> AsyncGenerator[None, None]:
         async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
             try:
                 await reader.read(1)

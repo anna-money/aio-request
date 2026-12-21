@@ -10,14 +10,14 @@ import yarl
 from .utils import perf_counter, perf_counter_elapsed
 
 try:
-    import cchardet  # type: ignore
+    import cchardet  # ty: ignore[import-not-found]
 
     def detect_encoding(content: bytes) -> str | None:
         return cchardet.detect(content)["encoding"]
 
 except ImportError:
     try:
-        import charset_normalizer  # type: ignore
+        import charset_normalizer  # ty: ignore[import-not-found]
 
         def detect_encoding(content: bytes) -> str | None:
             return str(charset_normalizer.detect(content)["encoding"])

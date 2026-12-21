@@ -42,16 +42,16 @@ class RollingCircuitBreakerMetrics(CircuitBreakerMetrics):
     def __init__(self, sampling_duration: float, windows_count: int) -> None:
         self.__sampling_duration = sampling_duration
         self.__window_duration = sampling_duration / windows_count
-        self.__last_n: collections.deque = collections.deque()  # type: ignore
+        self.__last_n: collections.deque = collections.deque()
         self.__current: CircuitBreakerMetricsSnapshot | None = None
 
     def increment_successes(self) -> None:
         self.__refresh()
-        self.__current.successes += 1  # type: ignore
+        self.__current.successes += 1  # ty: ignore[missing-union-attribute]
 
     def increment_failures(self) -> None:
         self.__refresh()
-        self.__current.failures += 1  # type: ignore
+        self.__current.failures += 1  # ty: ignore[missing-union-attribute]
 
     def reset(self) -> None:
         self.__current = None

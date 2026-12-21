@@ -152,7 +152,7 @@ try:
         "AioHttpTransport",
         "aiohttp_middleware_factory",
         "aiohttp_timeout",
-    )  # type: ignore
+    )
 except ImportError:
     pass
 
@@ -161,7 +161,7 @@ try:
 
     from .httpx import HttpxTransport
 
-    __all__ += ("HttpxTransport",)  # type: ignore
+    __all__ += ("HttpxTransport",)
 except ImportError:
     pass
 
@@ -173,7 +173,7 @@ try:
     PROMETHEUS_METRICS_PROVIDER = NOOP_METRICS_PROVIDER
     PrometheusMetricsProvider = NoopMetricsProvider
 
-    __all__ += ("PROMETHEUS_METRICS_PROVIDER", "PrometheusMetricsProvider")  # type: ignore
+    __all__ += ("PROMETHEUS_METRICS_PROVIDER", "PrometheusMetricsProvider")
 except ImportError:
     pass
 
@@ -183,7 +183,7 @@ try:
 
     from .percentile_based_request_attempt_delays_provider import PercentileBasedRequestAttemptDelaysProvider
 
-    __all__ += ("PercentileBasedRequestAttemptDelaysProvider",)  # type: ignore
+    __all__ += ("PercentileBasedRequestAttemptDelaysProvider",)
 
 except ImportError:
     pass

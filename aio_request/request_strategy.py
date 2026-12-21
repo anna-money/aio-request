@@ -124,7 +124,7 @@ class SingleAttemptRequestStrategy(RequestStrategy):
         request: Request,
         deadline: Deadline,
         priority: Priority,
-    ) -> collections.abc.AsyncIterator[ResponseWithVerdict[Response]]:
+    ) -> collections.abc.AsyncGenerator[ResponseWithVerdict[Response], None]:
         send_result: ResponseWithVerdict[ClosableResponse] | None = None
         try:
             send_result = await send_request(endpoint, request, deadline, priority)
@@ -170,7 +170,7 @@ class SequentialRequestStrategy(RequestStrategy):
         request: Request,
         deadline: Deadline,
         priority: Priority,
-    ) -> collections.abc.AsyncIterator[ResponseWithVerdict[Response]]:
+    ) -> collections.abc.AsyncGenerator[ResponseWithVerdict[Response], None]:
         responses: list[ResponseWithVerdict[ClosableResponse]] = []
         try:
             for attempt in range(self.__attempts_count):
@@ -227,7 +227,7 @@ class ParallelRequestStrategy(RequestStrategy):
         request: Request,
         deadline: Deadline,
         priority: Priority,
-    ) -> collections.abc.AsyncIterator[ResponseWithVerdict[Response]]:
+    ) -> collections.abc.AsyncGenerator[ResponseWithVerdict[Response], None]:
         completed_tasks: set[asyncio.Future[ResponseWithVerdict[ClosableResponse]]] = set()
         pending_tasks: set[asyncio.Future[ResponseWithVerdict[ClosableResponse]]] = set()
         for attempt in range(self.__attempts_count):
@@ -307,7 +307,7 @@ class RetryUntilDeadlineExpiredStrategy(RequestStrategy):
         request: Request,
         deadline: Deadline,
         priority: Priority,
-    ) -> collections.abc.AsyncIterator[ResponseWithVerdict[Response]]:
+    ) -> collections.abc.AsyncGenerator[ResponseWithVerdict[Response], None]:
         attempt = 0
         while True:
             response_ctx = self.__base_strategy.request(send_request, endpoint, request, deadline, priority)
