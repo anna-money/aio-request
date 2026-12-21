@@ -107,7 +107,7 @@ class Client:
         deadline: Deadline | None = None,
         priority: Priority | None = None,
         strategy: RequestStrategy | None = None,
-    ) -> collections.abc.AsyncIterator[Response]:
+    ) -> collections.abc.AsyncGenerator[Response, None]:
         started_at = perf_counter()
         endpoint = await self.__endpoint_provider.get()
         try:
@@ -142,7 +142,7 @@ class Client:
         deadline: Deadline | None = None,
         priority: Priority | None = None,
         strategy: RequestStrategy | None = None,
-    ) -> collections.abc.AsyncIterator[Response]:
+    ) -> collections.abc.AsyncGenerator[Response, None]:
         context = get_context()
         response_ctx = (strategy or self.__request_strategy).request(
             self.__send,

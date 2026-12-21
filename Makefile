@@ -13,10 +13,13 @@ format:
 	@uv run ruff format aio_request tests example
 	@uv run ruff check --fix aio_request tests example
 
-pyright:
-	@uv run pyright
+ty:
+	@uv run ty check
 
-lint: format pyright
+tw:
+	@uv run ty check --watch
+
+lint: format ty
 
 test:
 	@uv run pytest -vv --rootdir tests .

@@ -36,7 +36,7 @@ class DelegateEndpointProvider(EndpointProvider):
         endpoint = self.__endpoint_delegate()
         if asyncio.iscoroutine(endpoint):
             endpoint = await endpoint
-        return ensure_url(endpoint)  # type: ignore
+        return ensure_url(endpoint)  # ty: ignore[invalid-argument-type]
 
 
 def ensure_url(endpoint: str | yarl.URL) -> yarl.URL:

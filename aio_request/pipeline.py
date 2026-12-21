@@ -165,7 +165,7 @@ class TransportModule(RequestModule):
             enriched_request = self.__request_enricher(request)
             if asyncio.iscoroutine(enriched_request):
                 enriched_request = await enriched_request
-            request = enriched_request  # type: ignore
+            request = enriched_request  # ty: ignore[invalid-assignment]
 
         response = await self.__transport.send(endpoint, request, deadline.timeout)
         if response.elapsed >= 0:

@@ -41,7 +41,7 @@ def set_context(
     *,
     deadline: Deadline | UseClientDefault | None = USE_CLIENT_DEFAULT,
     priority: Priority | UseClientDefault | None = USE_CLIENT_DEFAULT,
-) -> collections.abc.Iterator[None]:
+) -> collections.abc.Generator[None, None, None]:
     reset_token = context_var.set(context_var.get().set(deadline=deadline, priority=priority))
     try:
         yield
